@@ -1,27 +1,26 @@
 package handlers;
 import http.HttpStatusCode;
+import utilities.UrlExtractUtlities;
 public abstract class AbstractHandler {
 
 	protected String urlToHandle;
 	protected String request;
+	protected final String httpVersion="HTTP/1.1 ";
 	protected AbstractHandler(String urlToHandle,String request) {
 		this.urlToHandle = urlToHandle;
 		this.request=request;
 	}
 	
-	protected String getUrlFromRequestString() {
-		 String[] requestLines=request.split(" ");
-		 return requestLines.length<2?"":requestLines[1];
-	 }
+	
 	
 	public boolean areConditionsMatched() {
-		return getUrlFromRequestString().startsWith(urlToHandle);
+		return new UrlExtractUtlities(request).getUrlFromRequestString().startsWith(urlToHandle);
 	}
 	
 	
 	
 	 protected  String getResponseStatusLine() {
-		  return "HTTP/1.1 "+ HttpStatusCode.OK.getCode()+" "+HttpStatusCode.OK.getReasonPhrase();
+		  return httpVersion+ HttpStatusCode.OK.getCode()+" "+HttpStatusCode.OK.getReasonPhrase();
 	  }
 	 abstract public String getResponse();
 	 

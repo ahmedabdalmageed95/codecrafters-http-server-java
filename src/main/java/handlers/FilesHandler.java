@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import utilities.ResponseHeaderFormatter;
+import utilities.UrlExtractUtlities;
+
 public class FilesHandler extends AbstractHandler {
 
 	private String directory;
@@ -23,7 +26,9 @@ public class FilesHandler extends AbstractHandler {
 	}
 	
 	private String getResponseHeaders() {
-		return  "\r\nContent-Type: application/octet-stream\r\nContent-Length: "+getFileContent().length()+"\r\n\r\n";
+				return new ResponseHeaderFormatter().setContentLngthValue(Integer.toString(getFileContent().length()).toString())
+				.setContentTypeValue("application/octet-stream")
+				.getResponseHeaders();
 	}
 	
 	private String getFileContent() {
@@ -35,7 +40,7 @@ public class FilesHandler extends AbstractHandler {
 	}
 
 	private String getFilePath() {
-		return directory+"/"+getFileName();
+		return directory+"/"+new UrlExtractUtlities(request).getUrlParameter();
 	}
 	
 	private String getFileContent(String path) {
@@ -47,13 +52,7 @@ public class FilesHandler extends AbstractHandler {
 		}
 		return fileContent;
 	}
-	private String getFileName() {
-		 String [] urlParts=getUrlParts();
-		 return urlParts[urlParts.length-1];
-	 }
 	
-	 private String[] getUrlParts() {
-		 String urlFromRequest=getUrlFromRequestString();
-		 return urlFromRequest.split("/");
-	 }
+	
+
 }

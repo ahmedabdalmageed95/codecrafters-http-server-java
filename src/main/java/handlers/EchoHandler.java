@@ -1,29 +1,23 @@
 package handlers;
 
+import utilities.UrlExtractUtlities;
+
 public class EchoHandler extends AbstractHandler {
 
+	private String responseBody;
 	public EchoHandler(String request) {
 		super("/echo/",request);
+		responseBody= new UrlExtractUtlities(request).getUrlParameter();
 	}
 	
 	public String getResponse() {
-		return getResponseStatusLine()+getResponseHeaders()+getResponseBody();
+		return getResponseStatusLine()+getResponseHeaders()+responseBody;
 	}
 	 protected String getResponseHeaders() {
-		  Integer urlStringLength=getResponseBody().length();
+		  Integer urlStringLength=responseBody.length();
 		  return "\r\nContent-Type: text/plain\r\nContent-Length: "+urlStringLength+"\r\n\r\n";
 	  }
 	 
-	 
-	 
-	 protected String getResponseBody() {
-		 String [] urlParts=getUrlParts();
-		 return urlParts[urlParts.length-1];
-	 }
-	 
-	 private String[] getUrlParts() {
-		 String urlFromRequest=getUrlFromRequestString();
-		 return urlFromRequest.split("/");
-	 }
+
 	 
 }

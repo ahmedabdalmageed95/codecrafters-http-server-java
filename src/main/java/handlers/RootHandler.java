@@ -1,5 +1,7 @@
 package handlers;
 
+import utilities.UrlExtractUtlities;
+
 public class RootHandler extends AbstractHandler {
 	
 	
@@ -10,7 +12,7 @@ public class RootHandler extends AbstractHandler {
 
 	@Override
 	public boolean areConditionsMatched() {
-		return urlToHandle.contentEquals(getUrlFromRequestString());
+		return urlToHandle.contentEquals(new UrlExtractUtlities(request).getUrlFromRequestString());
 	}
 
 	@Override

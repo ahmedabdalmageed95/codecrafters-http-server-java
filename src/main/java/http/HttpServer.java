@@ -9,6 +9,7 @@ import java.util.Arrays;
 
 import handlers.EchoHandler;
 import handlers.FilesHandler;
+import handlers.PostFilesHandler;
 import handlers.RootHandler;
 import handlers.UserAgentHandler;
 
@@ -53,7 +54,7 @@ public class HttpServer {
 		  InputStream inputStream= socket.getInputStream();
 		  byte [] requestToBytes= new byte[4096];
 		  Integer requestByteCount= inputStream.read(requestToBytes);
-		  requestByteCount=requestByteCount==-1?4095:requestByteCount;
+		  requestByteCount=requestByteCount==-1?4095:requestByteCount; 
 		  return new String(requestToBytes, 0,requestByteCount, StandardCharsets.UTF_8);
 	  }
 	  
@@ -67,7 +68,7 @@ public class HttpServer {
 	  
 	  private HttpRouter getHttpRouter (String request) {
 		  return httpServerConfig.getDirectory().isPresent()?
-				  new HttpRouter(Arrays.asList(new RootHandler(request), new EchoHandler(request), new UserAgentHandler(request), new FilesHandler(request,httpServerConfig.getDirectory().get())))
+				  new HttpRouter(Arrays.asList(new RootHandler(request), new EchoHandler(request), new UserAgentHandler(request), new FilesHandler(request,httpServerConfig.getDirectory().get()),new PostFilesHandler(request,httpServerConfig.getDirectory().get())))
 				 :new HttpRouter(Arrays.asList(new RootHandler(request), new EchoHandler(request), new UserAgentHandler(request)));
 	  }
 	  
