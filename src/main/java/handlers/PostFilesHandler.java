@@ -53,7 +53,7 @@ public class PostFilesHandler extends AbstractHandler {
 	
 	@Override
 	 protected  String getResponseStatusLine() {
-		  return httpVersion+ HttpStatusCode.CREATED.getCode()+" "+HttpStatusCode.CREATED.getReasonPhrase();
+		  return httpVersion+ HttpStatusCode.CREATED.getCode()+" "+HttpStatusCode.CREATED.getReasonPhrase()+"\r\n\r\n";
 	  }
 
 }
