@@ -12,6 +12,8 @@ public class RootHandler extends AbstractHandler {
 
 	@Override
 	public boolean areConditionsMatched() {
+		System.out.println(urlToHandle);
+		System.out.println(new UrlExtractUtlities(request).getUrlFromRequestString());
 		return urlToHandle.contentEquals(new UrlExtractUtlities(request).getUrlFromRequestString());
 	}
 
