@@ -7,6 +7,7 @@ public class EchoHandler extends AbstractHandler {
 	private String responseBody;
 	public EchoHandler(String request) {
 		super("/echo/",request);
+		System.out.println(request);
 		responseBody= new UrlExtractUtlities(request).getUrlParameter();
 	}
 	
