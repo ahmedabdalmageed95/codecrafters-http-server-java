@@ -4,19 +4,16 @@ import utilities.UrlExtractUtlities;
 
 public class EchoHandler extends AbstractHandler {
 
-	private String responseBody;
 	public EchoHandler(String request) {
 		super("/echo/",request);
-		System.out.println(request);
-		responseBody= new UrlExtractUtlities(request).getUrlParameter();
 	}
 	
 	public String getResponse() {
-		return getResponseStatusLine()+getResponseHeaders()+responseBody;
+		String responseBody= new UrlExtractUtlities(request).getUrlParameter();
+		return getResponseStatusLine()+getResponseHeaders(responseBody.length())+responseBody;
 	}
-	 protected String getResponseHeaders() {
-		  Integer urlStringLength=responseBody.length();
-		  return "\r\nContent-Type: text/plain\r\nContent-Length: "+urlStringLength+"\r\n\r\n";
+	 protected String getResponseHeaders(int urlLength) {
+		  return "\r\nContent-Type: text/plain\r\nContent-Length: "+urlLength+"\r\n\r\n";
 	  }
 	 
 
